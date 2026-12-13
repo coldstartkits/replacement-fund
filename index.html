@@ -68,9 +68,9 @@
   input[type=text]:focus, input[type=number]:focus{outline:2px solid var(--pine); outline-offset:1px}
   .pair{display:flex; gap:10px}
   .pair .field{flex:1; min-width:0}
-  .money{position:relative}
-  .money input{padding-left:32px}
-  .money .sym{position:absolute; left:13px; top:14px; font-size:17px; color:var(--ink-soft); pointer-events:none}
+  .money{position:relative; display:block}
+  .money input{padding-left:34px}
+  .money .sym{position:absolute; left:14px; top:50%; transform:translateY(-50%); font-size:17px; color:var(--ink-soft); pointer-events:none}
   .empty{border:1px dashed var(--line); border-radius:15px; padding:20px; text-align:center; color:var(--ink-soft); font-size:15px; margin:0 0 12px}
   .total-head{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:2px}
   .lbl{font-size:13px; letter-spacing:.09em; text-transform:uppercase; font-weight:600; color:var(--ink-soft)}
@@ -441,10 +441,12 @@ function scheduleText(sum, cur, today, url){
           '<label for="n' + i + '">What is it?</label>' +
           '<input type="text" id="n' + i + '" data-f="name" data-i="' + i + '" value="' + esc(it.name) + '" placeholder="Van" autocomplete="off" autocapitalize="sentences">' +
         '</div>' +
-        '<div class="field money">' +
+        '<div class="field">' +
           '<label for="c' + i + '">Cost to replace today</label>' +
-          '<span class="sym">' + esc(cur) + '</span>' +
-          '<input type="text" id="c' + i + '" data-f="cost" data-i="' + i + '" value="' + esc(it.cost) + '" placeholder="22000" inputmode="decimal" autocomplete="off">' +
+          '<div class="money">' +
+            '<span class="sym">' + esc(cur) + '</span>' +
+            '<input type="text" id="c' + i + '" data-f="cost" data-i="' + i + '" value="' + esc(it.cost) + '" placeholder="22000" inputmode="decimal" autocomplete="off">' +
+          '</div>' +
         '</div>' +
         '<div class="pair">' +
           '<div class="field">' +
