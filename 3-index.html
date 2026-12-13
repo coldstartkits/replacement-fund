@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What to set aside for your equipment - Northlight</title>
+<meta name="description" content="List the equipment your business needs, what each piece costs to replace and how long it lasts, and get the amount to put aside each month. Free, no signup, your list stays in your browser.">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231F3B33'/%3E%3Cpath d='M7 21c3.2-6.4 6.4-9.6 9.6-9.6S22.8 14.6 26 21' stroke='%23D9B36A' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='24' r='1.6' fill='%23D9B36A'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --paper:#FAF7F1; --card:#FFFFFF; --ink:#20211D; --ink-soft:#5C6058;
+    --pine:#1F3B33; --pine-dark:#162B25; --brass:#8C6A2F; --line:#E4DCCB; --line-soft:#F0EADD;
+    --alert:#8A3A2A;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:17px; line-height:1.55; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:640px; margin:0 auto; padding:18px 20px 150px}
+  header.bar{display:flex; align-items:center; gap:9px; padding:6px 0 22px}
+  .mark{width:26px; height:26px; flex:0 0 auto; display:block}
+  .brand{font-size:15px; letter-spacing:.09em; text-transform:uppercase; font-weight:600; color:var(--pine)}
+  .brand span{color:var(--ink-soft); font-weight:400; letter-spacing:.02em; text-transform:none; font-size:13px}
+  h1{font-size:29px; line-height:1.15; margin:0 0 14px; letter-spacing:-.01em}
+  h2{font-size:21px; line-height:1.25; margin:0 0 8px; letter-spacing:-.01em}
+  h3{font-size:17px; line-height:1.3; margin:0 0 6px}
+  p{margin:0 0 14px}
+  .lede{font-size:18px; color:var(--ink-soft)}
+  .small{font-size:14px; color:var(--ink-soft)}
+  .tiny{font-size:13px; color:var(--ink-soft)}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:15px; padding:22px 20px; margin:0 0 16px}
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:100%; min-height:54px; padding:14px 20px; border-radius:13px;
+    font-size:17px; font-weight:600; font-family:inherit; cursor:pointer;
+    border:1px solid transparent; text-decoration:none; text-align:center;
+  }
+  .btn-primary{background:var(--pine); color:#fff}
+  .btn-primary:active{background:var(--pine-dark)}
+  .btn-ghost{background:transparent; color:var(--pine); border-color:var(--line)}
+  .btn-ghost:active{background:var(--line-soft)}
+  .btn:disabled{opacity:.45; cursor:default}
+  .btn-row{display:flex; gap:10px; margin-top:12px}
+  .btn-row .btn{width:auto; flex:1}
+  .linkbtn{
+    background:none; border:0; padding:6px 0; font:inherit; font-size:14px;
+    color:var(--ink-soft); text-decoration:underline; text-underline-offset:3px; cursor:pointer;
+  }
+  .sec-head{display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin:26px 0 10px}
+  .sec-head h2{margin:0}
+  .item{border:1px solid var(--line); border-radius:15px; background:var(--card); padding:16px 16px 14px; margin:0 0 12px}
+  .item-head{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px}
+  .item-num{font-size:12px; letter-spacing:.09em; text-transform:uppercase; color:var(--ink-soft); font-weight:600}
+  .item-remove{background:none; border:0; padding:4px 2px; font:inherit; font-size:14px; color:var(--alert); cursor:pointer; text-decoration:underline; text-underline-offset:3px}
+  .field{margin:0 0 10px}
+  .field:last-child{margin-bottom:0}
+  label{display:block; font-size:14px; font-weight:600; color:var(--ink); margin-bottom:5px}
+  .hint{font-weight:400; color:var(--ink-soft)}
+  input[type=text], input[type=number]{
+    width:100%; min-height:50px; padding:12px 14px; font-size:17px; font-family:inherit;
+    color:var(--ink); background:#fff; border:1px solid var(--line); border-radius:11px;
+    -webkit-appearance:none; appearance:none;
+  }
+  input[type=text]:focus, input[type=number]:focus{outline:2px solid var(--pine); outline-offset:1px}
+  .pair{display:flex; gap:10px}
+  .pair .field{flex:1; min-width:0}
+  .money{position:relative}
+  .money input{padding-left:32px}
+  .money .sym{position:absolute; left:13px; top:14px; font-size:17px; color:var(--ink-soft); pointer-events:none}
+  .empty{border:1px dashed var(--line); border-radius:15px; padding:20px; text-align:center; color:var(--ink-soft); font-size:15px; margin:0 0 12px}
+  .total-head{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:2px}
+  .lbl{font-size:13px; letter-spacing:.09em; text-transform:uppercase; font-weight:600; color:var(--ink-soft)}
+  .total{font-size:44px; line-height:1.05; font-weight:700; letter-spacing:-.02em; color:var(--pine); margin:4px 0 4px; font-variant-numeric:tabular-nums}
+  .total.zero{color:var(--ink-soft)}
+  select.cur{
+    font:inherit; font-size:14px; padding:6px 8px; border:1px solid var(--line); border-radius:9px;
+    background:#fff; color:var(--ink); -webkit-appearance:none; appearance:none; cursor:pointer;
+  }
+  .duenow{margin-top:12px; padding-top:12px; border-top:1px solid var(--line); font-size:15px; color:var(--alert)}
+  .explain{font-size:15px; color:var(--ink); margin:0 0 10px}
+  .steady{font-size:14px; color:var(--ink-soft); margin:0 0 14px}
+  .row{border-bottom:1px solid var(--line-soft); padding:12px 0}
+  .row:last-child{border-bottom:0}
+  .row-top{display:flex; align-items:baseline; justify-content:space-between; gap:12px}
+  .row-name{font-weight:600; font-size:16px; overflow-wrap:anywhere}
+  .row-amt{font-weight:700; font-variant-numeric:tabular-nums; white-space:nowrap; color:var(--pine)}
+  .row-amt.due{color:var(--alert)}
+  .row-sub{font-size:13px; color:var(--ink-soft); margin-top:2px}
+  .next{margin:30px 0 0; padding-top:18px; border-top:1px solid var(--line)}
+  .next a{color:var(--pine); font-weight:600; text-decoration:underline; text-underline-offset:3px}
+  footer{margin-top:26px; padding-top:16px; border-top:1px solid var(--line); font-size:13px; color:var(--ink-soft); line-height:1.5}
+  .nav{
+    position:fixed; left:0; right:0; bottom:0; z-index:5;
+    background:linear-gradient(to top, var(--paper) 62%, rgba(250,247,241,0));
+    padding:12px 20px calc(12px + env(safe-area-inset-bottom));
+  }
+  .nav-inner{max-width:640px; margin:0 auto; display:flex; align-items:center; gap:12px}
+  .nav-total{flex:1; min-width:0}
+  .nav-lbl{font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-soft); font-weight:600}
+  .nav-fig{font-size:22px; font-weight:700; color:var(--pine); font-variant-numeric:tabular-nums; line-height:1.1}
+  .nav .btn{flex:0 0 auto; width:auto; min-height:48px; padding:12px 18px; font-size:15px}
+  .flash{position:fixed; left:50%; transform:translateX(-50%); bottom:96px; background:var(--pine); color:#fff; padding:10px 18px; border-radius:999px; font-size:14px; font-weight:600; opacity:0; pointer-events:none; transition:opacity .2s ease; z-index:9; max-width:88vw; text-align:center}
+  .flash.on{opacity:1}
+  .visually-hidden{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+  #sheet{display:none}
+  @media (min-width:560px){
+    h1{font-size:35px}
+    .wrap{padding-bottom:170px}
+    .card{padding:26px 26px}
+  }
+  @media print{
+    @page{margin:16mm}
+    body{background:#fff; color:#000; font-size:11pt}
+    .wrap, .nav, .flash{display:none !important}
+    #sheet{display:block !important}
+    #sheet h1{font-size:16pt; margin:0 0 2mm}
+    #sheet .meta{font-size:9pt; color:#444; margin:0 0 6mm}
+    #sheet table{width:100%; border-collapse:collapse; font-size:10pt}
+    #sheet th, #sheet td{text-align:left; padding:2.2mm 2mm; border-bottom:1px solid #bbb; vertical-align:top}
+    #sheet th{font-size:8.5pt; letter-spacing:.06em; text-transform:uppercase; color:#444; border-bottom:1px solid #666}
+    #sheet td.num, #sheet th.num{text-align:right; white-space:nowrap}
+    #sheet tr.total td{font-weight:700; border-top:1px solid #666; border-bottom:0}
+    #sheet .note{font-size:9.5pt; color:#333; margin:5mm 0 0}
+    #sheet .foot{font-size:8.5pt; color:#555; margin-top:7mm; border-top:1px solid #ccc; padding-top:2mm}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="bar">
+    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+      <rect width="32" height="32" rx="7" fill="#1F3B33"/>
+      <path d="M7 21c3.2-6.4 6.4-9.6 9.6-9.6S22.8 14.6 26 21" stroke="#D9B36A" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <circle cx="16" cy="24" r="1.6" fill="#D9B36A"/>
+    </svg>
+    <div class="brand">Northlight Studio <span>free tool</span></div>
+  </header>
+
+  <h1>What to set aside for the equipment you cannot run without.</h1>
+
+  <p class="lede">List the things your business would stop without: what each one costs to replace, how long it lasts, and how old it is now. You get the amount to put aside each month, so the replacement is a line in your budget instead of a bad week.</p>
+  <p class="lede">No signup, no email, nothing to install. Your list stays in this browser and goes nowhere.</p>
+  <p class="small">It is a plan, not a promise: prices move, and nothing here knows what your kit will cost in five years.</p>
+
+  <div class="sec-head">
+    <h2>Your equipment</h2>
+    <span class="tiny" id="count"></span>
+  </div>
+
+  <div id="items"></div>
+  <div class="empty" id="empty">Nothing here yet. Add your first item, or fill in an example to see how it works.</div>
+
+  <div class="btn-row">
+    <button class="btn btn-ghost" id="add" type="button">Add an item</button>
+  </div>
+  <div class="btn-row" style="justify-content:space-between">
+    <button class="linkbtn" id="example" type="button">Fill in an example</button>
+    <button class="linkbtn" id="clear" type="button">Clear all</button>
+  </div>
+
+  <div class="sec-head">
+    <h2>The figure</h2>
+  </div>
+
+  <div class="card">
+    <div class="total-head">
+      <span class="lbl">Set aside each month</span>
+      <select class="cur" id="cur" aria-label="Currency symbol">
+        <option value="$">$</option>
+        <option value="&euro;">&euro;</option>
+        <option value="&pound;">&pound;</option>
+      </select>
+    </div>
+    <div class="total zero" id="total" aria-live="polite">$0.00</div>
+    <div class="tiny" id="total-sub">Add an item and a cost to see the figure.</div>
+    <div class="duenow" id="duenow" hidden></div>
+  </div>
+
+  <p class="explain" id="explain"></p>
+  <p class="steady" id="steady"></p>
+
+  <div class="sec-head">
+    <h2>The schedule</h2>
+  </div>
+  <p class="small">Every item, when it needs replacing, and what it asks of you each month. Print it, or copy it into your notes.</p>
+  <div class="card" id="schedcard">
+    <div id="rows"><p class="small" style="margin:0">Nothing to schedule yet.</p></div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-primary" id="print" type="button">Print or save as PDF</button>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-ghost" id="copy" type="button">Copy the schedule</button>
+  </div>
+
+  <section class="next">
+    <h3>The same sum, with a repair log</h3>
+    <p class="small">This page works out the monthly figure and stops there. The Replacement Fund is that arithmetic in a spreadsheet: one row per machine, a repairs log that shows when repairs stop being a fair trade, and the monthly figure across the whole kit.</p>
+    <p><a id="sample" href="__SAMPLE_URL__" rel="noopener">__SAMPLE_TEXT__</a> <span class="tiny">__SAMPLE_NOTE__</span></p>
+  </section>
+
+  <footer>
+    <p>Made by Northlight Studio, which sells the spreadsheet version of this sum. No account, no cookies, no tracking: the page makes no requests after it loads, and your list never leaves your browser.</p>
+    <p class="tiny">If you clear your browser data, the list goes with it. Print the schedule if you want to keep it.</p>
+  </footer>
+</div>
+
+<div class="nav">
+  <div class="nav-inner">
+    <div class="nav-total">
+      <div class="nav-lbl">Each month</div>
+      <div class="nav-fig" id="navtotal">$0.00</div>
+    </div>
+    <button class="btn btn-primary" id="jump" type="button">Schedule</button>
+  </div>
+</div>
+
+<div class="flash" id="flash" role="status"></div>
+<p class="visually-hidden" id="live" aria-live="polite"></p>
+
+<section id="sheet"></section>
+
+<noscript>
+  <div class="wrap"><p>This page works out the figure in your browser, so it needs JavaScript on. Nothing is sent anywhere either way.</p></div>
+</noscript>
+
+<script>
+/*ENGINE-START*/
+var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+function num(v){
+  var s = String(v == null ? '' : v).replace(/[^0-9.,]/g, '');
+  if (!s) return NaN;
+  var lastComma = s.lastIndexOf(','), lastDot = s.lastIndexOf('.');
+  if (lastComma > -1 && lastDot > -1) {
+    if (lastComma > lastDot) { s = s.replace(/\./g, '').replace(',', '.'); }
+    else { s = s.replace(/,/g, ''); }
+  } else if (lastComma > -1) {
+    s = s.replace(',', '.');
+  }
+  var n = parseFloat(s);
+  return isFinite(n) ? n : NaN;
+}
+
+function cents(n){ return Math.round(n * 100) / 100; }
+
+function fmt(n, cur){
+  cur = cur || '$';
+  var s = Math.abs(cents(n)).toFixed(2).split('.');
+  s[0] = s[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return (n < 0 ? '-' : '') + cur + s[0] + '.' + s[1];
+}
+
+/* Same, but drops the cents when an amount is a whole number: $22,000, not $22,000.00. */
+function fmtShort(n, cur){
+  cur = cur || '$';
+  var full = fmt(n, cur);
+  return full.slice(-3) === '.00' ? full.slice(0, -3) : full;
+}
+
+/* Months an item has left before it needs replacing, counted in whole months. */
+function monthsLeft(life, age){
+  var m = (life - age) * 12;
+  if (!isFinite(m) || m <= 0) return 0;
+  return Math.max(1, Math.round(m));
+}
+
+/* The replace-by month, counted from today. */
+function dueLabel(months, from){
+  var d = new Date(from.getFullYear(), from.getMonth() + months, 1);
+  return MONTHS[d.getMonth()] + ' ' + d.getFullYear();
+}
+
+/*
+  One row per item.
+  cost      what a replacement costs today
+  months    how many months the item has left
+  monthly   cost / months, to the nearest cent (what you must put aside now)
+  steady    cost / its full life, to the nearest cent (what it costs once it is new again)
+  due       true when the item is already past its life: the money is needed now, not monthly
+*/
+function computeItem(item, today){
+  var cost = num(item.cost);
+  var life = num(item.life);
+  var age = num(item.age);
+  if (!isFinite(age) || age < 0) age = 0;
+  var out = { name: (item.name || '').trim(), cost: cost, life: life, age: age,
+              ok: false, due: false, months: 0, monthly: 0, steady: 0, dueLabel: '' };
+  if (!out.name) out.name = 'Untitled item';
+  if (!isFinite(cost) || cost <= 0) return out;
+  if (!isFinite(life) || life <= 0) return out;
+  out.ok = true;
+  out.months = monthsLeft(life, age);
+  if (out.months <= 0) {
+    out.due = true;
+    out.monthly = 0;
+    out.dueLabel = 'Due now';
+  } else {
+    out.monthly = cents(cost / out.months);
+    out.dueLabel = dueLabel(out.months, today);
+  }
+  out.steady = cents(cost / (life * 12));
+  return out;
+}
+
+function computeAll(items, today){
+  var rows = [], total = 0, dueTotal = 0, steady = 0, dueNames = [];
+  for (var i = 0; i < items.length; i++) {
+    var r = computeItem(items[i], today);
+    if (!r.ok) continue;
+    rows.push(r);
+    total += r.monthly;
+    steady += r.steady;
+    if (r.due) { dueTotal += r.cost; dueNames.push(r.name); }
+  }
+  return { rows: rows, total: cents(total), dueTotal: cents(dueTotal), dueNames: dueNames,
+           steady: cents(steady), count: rows.length };
+}
+
+/* One sentence that shows the arithmetic, using the biggest line as the worked example. */
+function explainSentence(sum, cur){
+  if (!sum.rows.length) return '';
+  var withMonthly = sum.rows.filter(function(r){ return !r.due && r.monthly > 0; });
+  if (!withMonthly.length) {
+    return 'Every item on the list is past its expected life, so there is nothing to spread: that money is needed now, not monthly.';
+  }
+  var top = withMonthly.slice().sort(function(a, b){ return b.monthly - a.monthly; })[0];
+  var head = 'Each item\'s replacement cost is divided by the months it has left, then the rows are added: '
+    + top.name + ' is ' + fmtShort(top.cost, cur) + ' over ' + top.months + ' months, so '
+    + fmt(top.monthly, cur) + ' a month';
+  if (withMonthly.length === 1) {
+    return head + ', and that is the whole figure.';
+  }
+  return head + ', and the ' + withMonthly.length + ' rows with months left add up to ' + fmt(sum.total, cur) + '.';
+}
+
+function summaryLines(sum, cur, today){
+  var lines = [];
+  sum.rows.forEach(function(r){
+    var when = r.due ? 'due now' : 'replace by ' + r.dueLabel;
+    var amount = r.due ? fmtShort(r.cost, cur) + ' now' : fmt(r.monthly, cur) + ' a month';
+    var work = r.due ? 'past its ' + r.life + ' year life' : fmtShort(r.cost, cur) + ' over ' + r.months + ' months';
+    lines.push(r.name + ' - ' + when + ' - ' + amount + ' (' + work + ')');
+  });
+  return lines;
+}
+
+function scheduleText(sum, cur, today, url){
+  var out = [];
+  out.push('Equipment replacement schedule');
+  out.push('Made on ' + today.getDate() + ' ' + MONTHS[today.getMonth()] + ' ' + today.getFullYear() + ' with the free calculator at ' + url);
+  out.push('');
+  summaryLines(sum, cur, today).forEach(function(l){ out.push('- ' + l); });
+  out.push('');
+  out.push('Total to set aside: ' + fmt(sum.total, cur) + ' a month.');
+  if (sum.dueTotal > 0) out.push('Needed now, already past its life: ' + fmtShort(sum.dueTotal, cur) + ' (' + sum.dueNames.join(', ') + ').');
+  out.push('Once everything has been replaced once: ' + fmt(sum.steady, cur) + ' a month.');
+  out.push('');
+  out.push('How it is worked out: ' + explainSentence(sum, cur));
+  return out.join('\n');
+}
+/*ENGINE-END*/
+
+(function(){
+  var KEY = 'northlight.replacement.v1';
+  var CURKEY = 'northlight.replacement.cur';
+  var TOOL_URL = 'https://coldstartkits.github.io/replacement-fund/';
+  var EXAMPLE = [
+    { name: 'Grooming van', cost: '22000', life: '8', age: '4' },
+    { name: 'Hydraulic grooming table', cost: '1800', life: '10', age: '6' },
+    { name: 'Stand dryer', cost: '650', life: '7', age: '2' },
+    { name: 'Clippers (two sets)', cost: '420', life: '4', age: '3' },
+    { name: 'Generator', cost: '1200', life: '8', age: '7' }
+  ];
+
+  var items = [];
+  var cur = '$';
+  var today = new Date();
+  var els = {
+    items: document.getElementById('items'),
+    empty: document.getElementById('empty'),
+    count: document.getElementById('count'),
+    total: document.getElementById('total'),
+    totalSub: document.getElementById('total-sub'),
+    navTotal: document.getElementById('navtotal'),
+    duenow: document.getElementById('duenow'),
+    explain: document.getElementById('explain'),
+    steady: document.getElementById('steady'),
+    rows: document.getElementById('rows'),
+    cur: document.getElementById('cur'),
+    flash: document.getElementById('flash'),
+    live: document.getElementById('live'),
+    sheet: document.getElementById('sheet')
+  };
+
+  function blank(){ return { name: '', cost: '', life: '', age: '' }; }
+
+  function load(){
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) {
+        var saved = JSON.parse(raw);
+        if (Array.isArray(saved)) {
+          items = saved.map(function(x){
+            return { name: String(x && x.name || ''), cost: String(x && x.cost || ''),
+                     life: String(x && x.life || ''), age: String(x && x.age || '') };
+          });
+        }
+      }
+      var c = localStorage.getItem(CURKEY);
+      if (c === '$' || c === '\u20ac' || c === '\u00a3') cur = c;
+    } catch(e){}
+  }
+
+  function save(){
+    try { localStorage.setItem(KEY, JSON.stringify(items)); localStorage.setItem(CURKEY, cur); } catch(e){}
+  }
+
+  function esc(s){
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function renderItems(focusIndex){
+    els.items.innerHTML = '';
+    items.forEach(function(it, i){
+      var card = document.createElement('div');
+      card.className = 'item';
+      card.setAttribute('data-i', i);
+      card.innerHTML =
+        '<div class="item-head">' +
+          '<span class="item-num">Item ' + (i + 1) + '</span>' +
+          '<button class="item-remove" type="button" data-remove="' + i + '">Remove</button>' +
+        '</div>' +
+        '<div class="field">' +
+          '<label for="n' + i + '">What is it?</label>' +
+          '<input type="text" id="n' + i + '" data-f="name" data-i="' + i + '" value="' + esc(it.name) + '" placeholder="Van" autocomplete="off" autocapitalize="sentences">' +
+        '</div>' +
+        '<div class="field money">' +
+          '<label for="c' + i + '">Cost to replace today</label>' +
+          '<span class="sym">' + esc(cur) + '</span>' +
+          '<input type="text" id="c' + i + '" data-f="cost" data-i="' + i + '" value="' + esc(it.cost) + '" placeholder="22000" inputmode="decimal" autocomplete="off">' +
+        '</div>' +
+        '<div class="pair">' +
+          '<div class="field">' +
+            '<label for="l' + i + '">Lasts <span class="hint">(years)</span></label>' +
+            '<input type="text" id="l' + i + '" data-f="life" data-i="' + i + '" value="' + esc(it.life) + '" placeholder="8" inputmode="decimal" autocomplete="off">' +
+          '</div>' +
+          '<div class="field">' +
+            '<label for="a' + i + '">Age now <span class="hint">(years)</span></label>' +
+            '<input type="text" id="a' + i + '" data-f="age" data-i="' + i + '" value="' + esc(it.age) + '" placeholder="0" inputmode="decimal" autocomplete="off">' +
+          '</div>' +
+        '</div>';
+      els.items.appendChild(card);
+    });
+    els.empty.hidden = items.length > 0;
+    els.count.textContent = items.length ? items.length + (items.length === 1 ? ' item' : ' items') : '';
+    document.querySelectorAll('.money .sym').forEach(function(s){ s.textContent = cur; });
+    if (typeof focusIndex === 'number') {
+      var el = document.getElementById('n' + focusIndex);
+      if (el) { try { el.focus({ preventScroll: false }); } catch(e){ el.focus(); } }
+    }
+  }
+
+  function renderSheet(sum){
+    var d = today;
+    var h = [];
+    h.push('<h1>Equipment replacement schedule</h1>');
+    h.push('<p class="meta">Worked out on ' + d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear() + ' with the free calculator at ' + TOOL_URL + '</p>');
+    h.push('<table>');
+    h.push('<thead><tr><th>Item</th><th>Replace by</th><th class="num">Cost today</th><th class="num">Months left</th><th class="num">Set aside</th></tr></thead><tbody>');
+    sum.rows.forEach(function(r){
+      h.push('<tr><td>' + esc(r.name) + '</td><td>' + (r.due ? 'Due now' : esc(r.dueLabel)) + '</td><td class="num">' + fmt(r.cost, cur) + '</td><td class="num">' + (r.due ? '0' : r.months) + '</td><td class="num">' + (r.due ? 'needed now' : fmt(r.monthly, cur) + ' / mo') + '</td></tr>');
+    });
+    h.push('<tr class="total"><td colspan="4">Set aside each month</td><td class="num">' + fmt(sum.total, cur) + '</td></tr>');
+    if (sum.dueTotal > 0) {
+      h.push('<tr><td colspan="4">Already past its life, needed now: ' + esc(sum.dueNames.join(', ')) + '</td><td class="num">' + fmt(sum.dueTotal, cur) + '</td></tr>');
+    }
+    h.push('<tr><td colspan="4">Once everything has been replaced once</td><td class="num">' + fmt(sum.steady, cur) + ' / mo</td></tr>');
+    h.push('</tbody></table>');
+    if (sum.rows.length) h.push('<p class="note">How it is worked out: ' + esc(explainSentence(sum, cur)) + '</p>');
+    h.push('<p class="foot">The figure is a plan, not a promise: it uses today\'s replacement prices and the lifespan you entered. It does not count what you could sell the old item for. Currency is a label only; nothing is converted.</p>');
+    els.sheet.innerHTML = h.join('');
+  }
+
+  function render(){
+    var sum = computeAll(items, today);
+    var has = sum.rows.length > 0;
+
+    els.total.textContent = fmt(sum.total, cur);
+    els.total.classList.toggle('zero', !has || sum.total === 0);
+    els.navTotal.textContent = fmt(sum.total, cur);
+
+    if (!has) {
+      els.totalSub.textContent = items.length ? 'Add a cost and a lifespan to the rows above.' : 'Add an item and a cost to see the figure.';
+    } else {
+      els.totalSub.textContent = 'for ' + sum.count + (sum.count === 1 ? ' item' : ' items') + ', rounded to the nearest cent and added up';
+    }
+
+    if (sum.dueTotal > 0) {
+      els.duenow.hidden = false;
+      els.duenow.textContent = 'Plus ' + fmtShort(sum.dueTotal, cur) + ' needed now: ' + sum.dueNames.join(', ')
+        + (sum.dueNames.length === 1 ? ' is' : ' are') + ' already past its expected life, so there is nothing left to spread.';
+    } else {
+      els.duenow.hidden = true;
+      els.duenow.textContent = '';
+    }
+
+    els.explain.textContent = has ? 'How this is worked out: ' + explainSentence(sum, cur) : '';
+    els.steady.textContent = (has && sum.total > 0)
+      ? 'Once everything has been replaced once, the same kit costs ' + fmt(sum.steady, cur) + ' a month: the replacement price divided by the full life, with no catching up to do.'
+      : '';
+
+    els.rows.innerHTML = '';
+    if (!has) {
+      var p = document.createElement('p');
+      p.className = 'small';
+      p.style.margin = '0';
+      p.textContent = 'Nothing to schedule yet.';
+      els.rows.appendChild(p);
+    } else {
+      sum.rows.forEach(function(r){
+        var row = document.createElement('div');
+        row.className = 'row';
+        row.innerHTML =
+          '<div class="row-top"><span class="row-name">' + esc(r.name) + '</span>' +
+          '<span class="row-amt' + (r.due ? ' due' : '') + '">' + (r.due ? 'now' : fmt(r.monthly, cur)) + '</span></div>' +
+          '<div class="row-sub">' + (r.due
+            ? 'Due now, past its ' + r.life + ' year life: ' + fmtShort(r.cost, cur) + ' to replace'
+            : 'Replace by ' + r.dueLabel + ' &middot; ' + fmtShort(r.cost, cur) + ' &divide; ' + r.months + ' months' + (r.monthly > 0 ? '' : '')) + '</div>';
+        els.rows.appendChild(row);
+      });
+      var totalRow = document.createElement('div');
+      totalRow.className = 'row';
+      totalRow.innerHTML = '<div class="row-top"><span class="row-name">Total each month</span><span class="row-amt">' + fmt(sum.total, cur) + '</span></div>';
+      els.rows.appendChild(totalRow);
+    }
+
+    renderSheet(sum);
+    els.live.textContent = has ? fmt(sum.total, cur) + ' a month across ' + sum.count + ' items.' : 'No items yet.';
+    return sum;
+  }
+
+  function currentSum(){ return computeAll(items, today); }
+
+  function flash(msg){
+    els.flash.textContent = msg;
+    els.flash.classList.add('on');
+    setTimeout(function(){ els.flash.classList.remove('on'); }, 2000);
+  }
+
+  document.getElementById('add').addEventListener('click', function(){
+    items.push(blank());
+    save();
+    renderItems(items.length - 1);
+    render();
+  });
+
+  document.getElementById('example').addEventListener('click', function(){
+    if (items.some(function(it){ return it.name || it.cost || it.life; })) {
+      if (!confirm('Replace your list with the example?')) return;
+    }
+    items = EXAMPLE.map(function(x){ return { name: x.name, cost: x.cost, life: x.life, age: x.age }; });
+    save();
+    renderItems();
+    render();
+    flash('Example filled in. Change any number.');
+  });
+
+  document.getElementById('clear').addEventListener('click', function(){
+    if (!items.length) { flash('Nothing to clear.'); return; }
+    if (!confirm('Clear the whole list?')) return;
+    items = [];
+    save();
+    renderItems();
+    render();
+  });
+
+  els.items.addEventListener('input', function(e){
+    var t = e.target;
+    var f = t.getAttribute && t.getAttribute('data-f');
+    if (!f) return;
+    var i = parseInt(t.getAttribute('data-i'), 10);
+    if (!(i >= 0) || !items[i]) return;
+    items[i][f] = t.value;
+    save();
+    render();
+  });
+
+  els.items.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-remove]') : null;
+    if (!b) return;
+    var i = parseInt(b.getAttribute('data-remove'), 10);
+    if (!(i >= 0)) return;
+    items.splice(i, 1);
+    save();
+    renderItems();
+    render();
+  });
+
+  els.cur.addEventListener('change', function(){
+    cur = els.cur.value;
+    save();
+    renderItems();
+    render();
+  });
+
+  document.getElementById('jump').addEventListener('click', function(){
+    var el = document.getElementById('schedcard');
+    try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch(e){ el.scrollIntoView(); }
+  });
+
+  document.getElementById('print').addEventListener('click', function(){
+    if (!currentSum().rows.length) { flash('Add an item first.'); return; }
+    window.print();
+  });
+
+  document.getElementById('copy').addEventListener('click', function(){
+    var sum = currentSum();
+    if (!sum.rows.length) { flash('Add an item first.'); return; }
+    var text = scheduleText(sum, cur, today, TOOL_URL);
+    var done = function(){ flash('Copied. Paste it into your notes.'); };
+    var fallback = function(){
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); } catch(e){ flash('Copy failed. Select the text and copy it yourself.'); }
+      document.body.removeChild(ta);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+  });
+
+  load();
+  if (!items.length) items = [blank()];
+  els.cur.value = cur;
+  renderItems();
+  render();
+})();
+</script>
+</body>
+</html>
